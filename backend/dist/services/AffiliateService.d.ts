@@ -1,0 +1,443 @@
+export interface GetAllAffiliatesParams {
+    page: number;
+    limit: number;
+    search?: string;
+    status?: string;
+    tier?: string;
+    sortBy?: string;
+    sortOrder?: string;
+}
+export interface CreateAffiliateData {
+    email: string;
+    firstName: string;
+    lastName: string;
+    companyName?: string;
+    website?: string;
+    paymentMethod?: string;
+    paymentEmail?: string;
+    tier?: string;
+}
+export interface UpdateAffiliateData {
+    firstName?: string;
+    lastName?: string;
+    companyName?: string;
+    website?: string;
+    paymentMethod?: string;
+    paymentEmail?: string;
+    tier?: string;
+    commissionRate?: number;
+    status?: string;
+}
+export interface CreateLinkData {
+    originalUrl: string;
+    offerId?: string;
+    customSlug?: string;
+    expiresAt?: string;
+}
+export interface UpdateLinkData {
+    originalUrl?: string;
+    customSlug?: string;
+    isActive?: boolean;
+    expiresAt?: string;
+}
+export interface RequestPayoutData {
+    amount: number;
+    method: string;
+    notes?: string;
+}
+export interface GetCommissionsParams {
+    page: number;
+    limit: number;
+    status?: string;
+    startDate?: string;
+    endDate?: string;
+}
+export interface GetPayoutsParams {
+    page: number;
+    limit: number;
+    status?: string;
+    startDate?: string;
+    endDate?: string;
+}
+export interface GetAnalyticsParams {
+    timeRange?: string;
+    startDate?: string;
+    endDate?: string;
+}
+export interface GetClicksAnalyticsParams {
+    timeRange?: string;
+    startDate?: string;
+    endDate?: string;
+    groupBy?: string;
+}
+export declare class AffiliateService {
+    getAllAffiliates(params: GetAllAffiliatesParams): Promise<{
+        affiliates: ({
+            user: {
+                id: string;
+                createdAt: Date;
+                email: string;
+                firstName: string;
+                lastName: string;
+                status: import(".prisma/client").$Enums.UserStatus;
+            };
+        } & {
+            website: string | null;
+            tier: import(".prisma/client").$Enums.AffiliateTier;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            status: string;
+            phone: string | null;
+            companyName: string | null;
+            socialMedia: import("@prisma/client/runtime/library").JsonValue | null;
+            paymentMethod: import(".prisma/client").$Enums.PaymentMethod;
+            paymentEmail: string | null;
+            taxId: string | null;
+            address: import("@prisma/client/runtime/library").JsonValue | null;
+            bankAccount: string | null;
+            kycVerified: boolean;
+            commissionRate: number;
+            totalEarnings: number;
+            totalClicks: number;
+            totalConversions: number;
+            conversionRate: number;
+            lastActivityAt: Date | null;
+            userId: string;
+        })[];
+        pagination: {
+            page: number;
+            limit: number;
+            total: number;
+            pages: number;
+        };
+    }>;
+    getAffiliateById(id: string): Promise<{
+        user: {
+            id: string;
+            createdAt: Date;
+            email: string;
+            firstName: string;
+            lastName: string;
+            status: import(".prisma/client").$Enums.UserStatus;
+        };
+    } & {
+        website: string | null;
+        tier: import(".prisma/client").$Enums.AffiliateTier;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        status: string;
+        phone: string | null;
+        companyName: string | null;
+        socialMedia: import("@prisma/client/runtime/library").JsonValue | null;
+        paymentMethod: import(".prisma/client").$Enums.PaymentMethod;
+        paymentEmail: string | null;
+        taxId: string | null;
+        address: import("@prisma/client/runtime/library").JsonValue | null;
+        bankAccount: string | null;
+        kycVerified: boolean;
+        commissionRate: number;
+        totalEarnings: number;
+        totalClicks: number;
+        totalConversions: number;
+        conversionRate: number;
+        lastActivityAt: Date | null;
+        userId: string;
+    }>;
+    createAffiliate(data: CreateAffiliateData): Promise<{
+        createdAt: Date;
+        email: string;
+        firstName: string;
+        lastName: string;
+        companyName?: string;
+        website?: string;
+        paymentMethod?: string;
+        paymentEmail?: string;
+        tier?: string;
+        id: string;
+    }>;
+    updateAffiliate(id: string, data: UpdateAffiliateData): Promise<{
+        user: {
+            id: string;
+            email: string;
+            firstName: string;
+            lastName: string;
+            status: import(".prisma/client").$Enums.UserStatus;
+        };
+    } & {
+        website: string | null;
+        tier: import(".prisma/client").$Enums.AffiliateTier;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        status: string;
+        phone: string | null;
+        companyName: string | null;
+        socialMedia: import("@prisma/client/runtime/library").JsonValue | null;
+        paymentMethod: import(".prisma/client").$Enums.PaymentMethod;
+        paymentEmail: string | null;
+        taxId: string | null;
+        address: import("@prisma/client/runtime/library").JsonValue | null;
+        bankAccount: string | null;
+        kycVerified: boolean;
+        commissionRate: number;
+        totalEarnings: number;
+        totalClicks: number;
+        totalConversions: number;
+        conversionRate: number;
+        lastActivityAt: Date | null;
+        userId: string;
+    }>;
+    deleteAffiliate(id: string): Promise<void>;
+    getMyProfile(userId: string): Promise<{
+        user: {
+            id: string;
+            email: string;
+            firstName: string;
+            lastName: string;
+            status: import(".prisma/client").$Enums.UserStatus;
+        };
+    } & {
+        website: string | null;
+        tier: import(".prisma/client").$Enums.AffiliateTier;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        status: string;
+        phone: string | null;
+        companyName: string | null;
+        socialMedia: import("@prisma/client/runtime/library").JsonValue | null;
+        paymentMethod: import(".prisma/client").$Enums.PaymentMethod;
+        paymentEmail: string | null;
+        taxId: string | null;
+        address: import("@prisma/client/runtime/library").JsonValue | null;
+        bankAccount: string | null;
+        kycVerified: boolean;
+        commissionRate: number;
+        totalEarnings: number;
+        totalClicks: number;
+        totalConversions: number;
+        conversionRate: number;
+        lastActivityAt: Date | null;
+        userId: string;
+    }>;
+    updateMyProfile(userId: string, data: UpdateAffiliateData): Promise<{
+        user: {
+            id: string;
+            email: string;
+            firstName: string;
+            lastName: string;
+            status: import(".prisma/client").$Enums.UserStatus;
+        };
+    } & {
+        website: string | null;
+        tier: import(".prisma/client").$Enums.AffiliateTier;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        status: string;
+        phone: string | null;
+        companyName: string | null;
+        socialMedia: import("@prisma/client/runtime/library").JsonValue | null;
+        paymentMethod: import(".prisma/client").$Enums.PaymentMethod;
+        paymentEmail: string | null;
+        taxId: string | null;
+        address: import("@prisma/client/runtime/library").JsonValue | null;
+        bankAccount: string | null;
+        kycVerified: boolean;
+        commissionRate: number;
+        totalEarnings: number;
+        totalClicks: number;
+        totalConversions: number;
+        conversionRate: number;
+        lastActivityAt: Date | null;
+        userId: string;
+    }>;
+    getAffiliateLinks(affiliateId: string, params: any): Promise<{
+        links: {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            clicks: number;
+            conversions: number;
+            affiliateId: string;
+            expiresAt: Date | null;
+            isActive: boolean;
+            earnings: number;
+            shortUrl: string;
+            originalUrl: string;
+            offerId: string | null;
+            customSlug: string | null;
+        }[];
+        pagination: {
+            page: any;
+            limit: any;
+            total: number;
+            pages: number;
+        };
+    }>;
+    createAffiliateLink(affiliateId: string, data: CreateLinkData): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        clicks: number;
+        conversions: number;
+        affiliateId: string;
+        expiresAt: Date | null;
+        isActive: boolean;
+        earnings: number;
+        shortUrl: string;
+        originalUrl: string;
+        offerId: string | null;
+        customSlug: string | null;
+    }>;
+    updateAffiliateLink(linkId: string, data: UpdateLinkData): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        clicks: number;
+        conversions: number;
+        affiliateId: string;
+        expiresAt: Date | null;
+        isActive: boolean;
+        earnings: number;
+        shortUrl: string;
+        originalUrl: string;
+        offerId: string | null;
+        customSlug: string | null;
+    }>;
+    deleteAffiliateLink(linkId: string): Promise<void>;
+    getCommissions(affiliateId: string, params: GetCommissionsParams): Promise<{
+        commissions: ({
+            conversion: {
+                offer: {
+                    name: string;
+                    id: string;
+                    accountId: string;
+                    createdAt: Date;
+                    updatedAt: Date;
+                    status: import(".prisma/client").$Enums.OfferStatus;
+                    commissionRate: number;
+                    totalClicks: number;
+                    totalConversions: number;
+                    description: string;
+                    totalCommissions: number;
+                    startDate: Date;
+                    endDate: Date | null;
+                    tags: string[];
+                    totalRevenue: number;
+                };
+            } & {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                status: import(".prisma/client").$Enums.ConversionStatus;
+                userId: string | null;
+                affiliateId: string;
+                orderValue: number;
+                customerEmail: string | null;
+                commissionAmount: number;
+                offerId: string;
+                clickId: string;
+                customerValue: number;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            status: import(".prisma/client").$Enums.CommissionStatus;
+            affiliateId: string;
+            amount: number;
+            conversionId: string;
+            payoutId: string | null;
+            rate: number;
+            payoutDate: Date | null;
+        })[];
+        pagination: {
+            page: number;
+            limit: number;
+            total: number;
+            pages: number;
+        };
+    }>;
+    getPayouts(affiliateId: string, params: GetPayoutsParams): Promise<{
+        payouts: ({
+            commissions: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
+                status: import(".prisma/client").$Enums.CommissionStatus;
+                affiliateId: string;
+                amount: number;
+                conversionId: string;
+                payoutId: string | null;
+                rate: number;
+                payoutDate: Date | null;
+            }[];
+        } & {
+            method: import(".prisma/client").$Enums.PaymentMethod;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            status: import(".prisma/client").$Enums.PayoutStatus;
+            affiliateId: string;
+            amount: number;
+            paymentMethodId: string | null;
+            referenceId: string | null;
+            processedAt: Date | null;
+        })[];
+        pagination: {
+            page: number;
+            limit: number;
+            total: number;
+            pages: number;
+        };
+    }>;
+    requestPayout(affiliateId: string, data: RequestPayoutData): Promise<{
+        method: import(".prisma/client").$Enums.PaymentMethod;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        status: import(".prisma/client").$Enums.PayoutStatus;
+        affiliateId: string;
+        amount: number;
+        paymentMethodId: string | null;
+        referenceId: string | null;
+        processedAt: Date | null;
+    }>;
+    getAnalytics(affiliateId: string, params: GetAnalyticsParams): Promise<{
+        totalClicks: number;
+        totalConversions: number;
+        totalEarnings: number;
+        conversionRate: number;
+        topOffers: {
+            name: string;
+            conversions: number;
+            earnings: number;
+        }[];
+    }>;
+    getClicksAnalytics(affiliateId: string, params: GetClicksAnalyticsParams): Promise<{
+        totalClicks: number;
+        clicksByDay: {
+            date: string;
+            clicks: number;
+        }[];
+        clicksByCountry: {
+            country: string;
+            clicks: number;
+        }[];
+    }>;
+    getConversionsAnalytics(affiliateId: string, params: GetClicksAnalyticsParams): Promise<{
+        totalConversions: number;
+        conversionsByDay: {
+            date: string;
+            conversions: number;
+        }[];
+        conversionsByOffer: {
+            offer: string;
+            conversions: number;
+        }[];
+    }>;
+}
+//# sourceMappingURL=AffiliateService.d.ts.map
